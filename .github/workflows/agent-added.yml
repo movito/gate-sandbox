@@ -1,0 +1,8 @@
+name: Agent added
+on: workflow_dispatch
+permissions: {}
+jobs:
+  noop:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "added by a cloud session"
