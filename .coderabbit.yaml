@@ -12,6 +12,8 @@
 # requests that are not about the bots do not use up the hourly allowance.
 inheritance: true
 reviews:
+  path_filters:
+    - "!src/**"
   auto_review:
     base_branches:
       - "^next$"
