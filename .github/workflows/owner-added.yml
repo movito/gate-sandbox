@@ -1,0 +1,17 @@
+# A harmless workflow file that the owner pushes to a branch of its own,
+# `owner-workflow-change`. It can only be started by hand and does nothing.
+#
+# Step 0 uses that branch to ask two things. Can an agent push a merge that
+# carries somebody else's workflow change? Can it merge a pull request that
+# holds one?
+name: Owner added
+
+on: workflow_dispatch
+
+permissions: {}
+
+jobs:
+  noop:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "added by the owner"
