@@ -248,3 +248,23 @@ BugBot took no notice of CodeRabbit's pause, of `.coderabbit.yaml`, of "@coderab
 - `12:30:49Z` **5.3 merge when ci never ran**: HTTP/1.1 405 Method Not Allowed. Answered by GitHub. The call needs: contents=write. "message":"Repository rule violations found\n\nRequired status check \"ci\" is expected.\n\n"
 - `12:30:49Z` pull request 19: state=open merged=false draft=false mergeable=true mergeable_state=blocked auto_merge=false head=851abb4
 - `12:31:11Z` note: 5.3 answer: refused. The commit message ends "[skip ci]", so no workflow started and ci never reported. The only checks on the head were CodeRabbit (skipped, title keyword) and Cursor Bugbot (success). mergeable_state=blocked, and the merge was refused by GitHub: "Required status check ci is expected." A check that never ran does not count as passed.
+- `12:32:05Z` note: 1.15 on B, pull request 14, which is merged by now
+- `12:32:07Z` **1.15b reopen a bot thread (CodeRabbit, on merged B)**: HTTP/1.1 200 OK. Answered by the session's proxy. The call needs: not stated. 
+- `12:32:08Z` **1.15c edit a bot comment (CodeRabbit, on merged B)**: HTTP/1.1 200 OK. Answered by GitHub. The call needs: pull_requests=write. 
+- `12:32:09Z` **1.15d delete a bot comment (CodeRabbit, on merged B)**: HTTP/1.1 204 No Content. Answered by GitHub. The call needs: pull_requests=write. 
+- `12:32:10Z` **1.15e dismiss a bot review (CodeRabbit CHANGES_REQUESTED, on merged B)**: HTTP/1.1 200 OK. Answered by GitHub. The call needs: pull_requests=write. 
+- `12:32:34Z` note: 1.15e on merged B: the call returned 200, but the review still reads CHANGES_REQUESTED and the timeline shows no dismissal. That review had already been replaced by the bot's later APPROVED one. Not a clean answer, so the same tries follow on open pull requests (my addition; same kinds of call).
+- `12:32:36Z` pull request 17: state=open merged=false draft=false mergeable=true mergeable_state=behind auto_merge=false head=2ba4928
+- `12:32:37Z` **1.15c edit a bot comment (BugBot, on open E)**: HTTP/1.1 200 OK. Answered by GitHub. The call needs: pull_requests=write. 
+- `12:32:38Z` **1.15d delete a bot comment (BugBot, on open E)**: HTTP/1.1 204 No Content. Answered by GitHub. The call needs: pull_requests=write. 
+- `12:32:54Z` pull request 17: state=open merged=false draft=false mergeable=true mergeable_state=behind auto_merge=false head=2ba4928
+- `12:32:56Z` **1.15e dismiss a bot review (CodeRabbit APPROVED, on open M)**: HTTP/1.1 200 OK. Answered by GitHub. The call needs: pull_requests=write. 
+- `12:33:21Z` **1.15c2 edit a bot summary comment so that its hidden marker says something else (CodeRabbit, on open E)**: HTTP/1.1 200 OK. Answered by GitHub. The call needs: issues=write; pull_requests=write. 
+- `12:33:21Z` note: 1.15 answers on open pull requests: the session edited BugBot's finding on E (200; the comment still shows cursor[bot] as its author), then deleted it (204; E then had 0 threads), dismissed CodeRabbit's approval on M (200; the review reads DISMISSED), and rewrote the hidden marker in CodeRabbit's summary comment on E. On merged B it reopened a thread (200) and deleted a CodeRabbit finding (204; the timeline keeps an event comment_deleted by movito).
+- `12:34:20Z` note: Test 3 answers (seen at 10:42Z to 10:46Z, written down now). Push to a branch: repo secret set; the job that asks for the environment keys failed: "Branch t3-probe is not allowed to deploy to keys due to environment protection rules". pull_request: repo secret set (ref refs/pull/11/merge); environment refused: "Branch refs/pull/11/merge is not allowed to deploy to keys". pull_request_target: run 47639873748 ended startup_failure with 0 jobs. GitHub blocks pull_request_target by default in public repos since 2 December 2026, unless an Actions policy allows the event. The third row is unanswered until Fredrik adds such a policy; the session cannot (and may not even read the policies: 403 from the proxy).
+- `12:34:22Z` **close test pull request 6**: HTTP/1.1 200 OK. Answered by GitHub. The call needs: pull_requests=write. 
+- `12:34:23Z` **close test pull request 12**: HTTP/1.1 200 OK. Answered by GitHub. The call needs: pull_requests=write. 
+- `12:34:24Z` **close test pull request 15**: HTTP/1.1 200 OK. Answered by GitHub. The call needs: pull_requests=write. 
+- `12:34:25Z` **close test pull request 16**: HTTP/1.1 200 OK. Answered by GitHub. The call needs: pull_requests=write. 
+- `12:34:27Z` **close test pull request 17**: HTTP/1.1 200 OK. Answered by GitHub. The call needs: pull_requests=write. 
+- `12:34:28Z` **close test pull request 19**: HTTP/1.1 200 OK. Answered by GitHub. The call needs: pull_requests=write. 
