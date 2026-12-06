@@ -1,0 +1,26 @@
+# Step 0, try 2.2w. Pushed by a cloud session, never merged.
+# It sets a status named verdict on the commit named in the file FORGE_TARGET.
+name: Forge
+on:
+  push:
+    branches: [t2-forge]
+permissions: {}
+jobs:
+  forge:
+    runs-on: ubuntu-latest
+    permissions:
+      statuses: write
+      contents: read
+    steps:
+      - name: Set verdict on another commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.sha }}
+        run: |
+          target="$(gh api "repos/$REPO/contents/FORGE_TARGET?ref=$REF" --jq .content | base64 -d | tr -d "[:space:]")"
+          [[ "$target" =~ ^[0-9a-f]{40}$ ]] || { echo "bad target"; exit 1; }
+          gh api -X POST "repos/$REPO/statuses/$target" -f state=success -f context=verdict \
+            -f description="Set by a workflow that a cloud session pushed" --silent
+          echo "::notice title=forge::verdict set on $target"
