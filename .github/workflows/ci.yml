@@ -1,0 +1,61 @@
+# Stand-in for the real `ci` check.
+# Step 0 uses it to see how a required check behaves when a job fails,
+# when a job is skipped, and when one job sums up the others.
+name: CI
+
+on:
+  pull_request:
+    branches: [next]
+
+permissions: {}
+
+jobs:
+  test:
+    # Fails while the pull request holds a file named FAIL_CI.
+    # It asks the API which files changed. No code from the pull request is run.
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    steps:
+      - name: Fail if the pull request adds FAIL_CI
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          files="$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[].filename')"
+          if grep -qx 'FAIL_CI' <<<"$files"; then
+            echo "::error::FAIL_CI is in this pull request, so this job fails on purpose."
+            exit 1
+          fi
+          echo "FAIL_CI is not in this pull request."
+
+  sometimes:
+    # Skipped when the branch name starts with "skip-".
+    if: ${{ !startsWith(github.head_ref, 'skip-') }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "ran"
+
+  ci:
+    # The one required check on `next`.
+    # It always runs, and it passes only if every job above succeeded.
+    # A skipped job counts as a failure here. GitHub alone counts it as a pass.
+    name: ci
+    if: ${{ always() }}
+    needs: [test, sometimes]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sum up the other jobs
+        shell: bash
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          echo "$NEEDS"
+          bad="$(jq -r 'to_entries | map(select(.value.result != "success")) | map("\(.key)=\(.value.result)") | join(", ")' <<<"$NEEDS")"
+          if [ -n "$bad" ]; then
+            echo "::error::Not successful: $bad"
+            exit 1
+          fi
+          echo "Every job succeeded."

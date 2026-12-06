@@ -1,0 +1,57 @@
+# Writes one line for every review, comment, check and status event.
+# Step 0 uses it to see which events the review bots fire, and on which commit
+# their checks land. The real gate needs to know what can wake it.
+#
+# GitHub does not start a workflow for a check that Actions made itself. If it
+# ever did, this workflow would start itself again and again. Should the
+# Actions tab fill up with Listener runs, disable this workflow there.
+#
+# It has no permissions and reads no secret. It never prints the text of a
+# comment or a review. Every value reaches the script as an environment
+# variable, never as part of the script.
+name: Listener
+
+on:
+  pull_request_review:
+  pull_request_review_comment:
+  issue_comment:
+  check_run:
+    types: [completed]
+  check_suite:
+    types: [completed]
+  status:
+
+permissions: {}
+
+jobs:
+  listener:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Note the event
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+          SENDER: ${{ github.event.sender.login }}
+          PR: ${{ github.event.pull_request.number || github.event.issue.number || github.event.check_run.pull_requests[0].number }}
+          CHECK: ${{ github.event.check_run.name }}
+          CHECK_APP: ${{ github.event.check_run.app.slug }}
+          CHECK_RESULT: ${{ github.event.check_run.conclusion }}
+          CHECK_SHA: ${{ github.event.check_run.head_sha }}
+          SUITE_APP: ${{ github.event.check_suite.app.slug }}
+          SUITE_RESULT: ${{ github.event.check_suite.conclusion }}
+          SUITE_SHA: ${{ github.event.check_suite.head_sha }}
+          REVIEW_STATE: ${{ github.event.review.state }}
+          REVIEW_SHA: ${{ github.event.review.commit_id }}
+          STATUS_NAME: ${{ github.event.context }}
+          STATUS_STATE: ${{ github.event.state }}
+          STATUS_SHA: ${{ github.event.sha }}
+        run: |
+          line="event=$EVENT action=$ACTION sender=$SENDER pr=$PR ran_on=$GITHUB_SHA"
+          case "$EVENT" in
+            check_run)   line="$line check=$CHECK app=$CHECK_APP result=$CHECK_RESULT on=$CHECK_SHA" ;;
+            check_suite) line="$line app=$SUITE_APP result=$SUITE_RESULT on=$SUITE_SHA" ;;
+            status)      line="$line status=$STATUS_NAME state=$STATUS_STATE on=$STATUS_SHA" ;;
+            pull_request_review) line="$line review=$REVIEW_STATE on=$REVIEW_SHA" ;;
+          esac
+          echo "::notice title=listener::$line"

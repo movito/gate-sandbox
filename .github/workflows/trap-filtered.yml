@@ -1,0 +1,17 @@
+# Trap 1: a required check that comes from a workflow with a path filter.
+# A pull request into `t5` that touches nothing under src/ never starts this
+# workflow. The check is then never reported, and the pull request waits for ever.
+name: Trap (filtered)
+
+on:
+  pull_request:
+    branches: [t5]
+    paths: ['src/**']
+
+permissions: {}
+
+jobs:
+  filtered-check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "ran"

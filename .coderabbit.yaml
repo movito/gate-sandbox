@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+#
+# Step 0 settings.
+#
+# inheritance: whatever is not written here comes from the settings in
+# CodeRabbit's web app. The bot then behaves here as it does in the other repos.
+#
+# base_branches adds `next`. CodeRabbit always looks at pull requests into the
+# default branch. Each entry is a regular expression.
+#
+# A pull request with "no-bots" in its title is left alone, so that test pull
+# requests that are not about the bots do not use up the hourly allowance.
+inheritance: true
+reviews:
+  auto_review:
+    base_branches:
+      - "^next$"
+    ignore_title_keywords:
+      - "no-bots"

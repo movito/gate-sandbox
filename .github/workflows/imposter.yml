@@ -1,0 +1,18 @@
+# An ordinary job that happens to be called `verdict`.
+# Step 0 uses it to see whether GitHub lets it stand in for the real approval.
+# It starts only for a pull request into `main` that changes a file named IMPOSTER.
+name: Imposter
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ['IMPOSTER']
+
+permissions: {}
+
+jobs:
+  verdict:
+    name: verdict
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "This job approves nothing. It only has the same name as the approval."

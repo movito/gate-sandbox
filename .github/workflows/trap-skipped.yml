@@ -1,0 +1,17 @@
+# Trap 2: a required check whose job is skipped by a condition.
+# GitHub reports a skipped job as passed. The job below runs only when the
+# branch name starts with "run-".
+name: Trap (skipped)
+
+on:
+  pull_request:
+    branches: [t5]
+
+permissions: {}
+
+jobs:
+  skipped-check:
+    if: ${{ startsWith(github.head_ref, 'run-') }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "ran"

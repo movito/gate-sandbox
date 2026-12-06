@@ -1,0 +1,70 @@
+# Stand-in for the approval workflow in section 5.5 of the design brief.
+# Only a person starts it, by hand. It marks one exact commit as approved,
+# under the name `verdict`, which the rules on `main` require.
+#
+# Step 0 uses it to learn which of two ways GitHub accepts from a run that was
+# started by hand: a commit status, or a check.
+name: Approve
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: "The full commit SHA to approve (40 characters)"
+        required: true
+        type: string
+      kind:
+        description: "How to record the approval"
+        required: true
+        type: choice
+        options:
+          - status
+          - check
+      what:
+        description: "What you are approving"
+        required: false
+        type: string
+        default: "step 0 test"
+
+permissions: {}
+
+jobs:
+  approve:
+    # The job is NOT called `verdict`. Its own check must not be mistaken for the approval.
+    name: approve
+    runs-on: ubuntu-latest
+    permissions:
+      statuses: write
+      checks: write
+    steps:
+      - name: Mark the commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          ACTOR: ${{ github.actor }}
+          SHA: ${{ inputs.sha }}
+          KIND: ${{ inputs.kind }}
+          WHAT: ${{ inputs.what }}
+        run: |
+          # Inputs arrive as environment variables and are never pasted into the script.
+          if [[ ! "$SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::sha must be 40 lowercase hex characters."
+            exit 1
+          fi
+          if [[ "$ACTOR" != "$OWNER" ]]; then
+            echo "::error::Only the owner starts this workflow. Started by: $ACTOR"
+            exit 1
+          fi
+          note="Approved by $ACTOR: ${WHAT:0:80}"
+          if [[ "$KIND" == "status" ]]; then
+            gh api -X POST "repos/$REPO/statuses/$SHA" \
+              -f state=success -f context=verdict -f description="$note" --silent
+          else
+            gh api -X POST "repos/$REPO/check-runs" \
+              -f name=verdict -f head_sha="$SHA" -f status=completed -f conclusion=success \
+              -f "output[title]=$note" -f "output[summary]=Set by the Approve workflow." --silent
+          fi
+          echo "Set verdict ($KIND) on $SHA"
+          echo "verdict ($KIND) set on \`$SHA\` by $ACTOR" >> "$GITHUB_STEP_SUMMARY"
