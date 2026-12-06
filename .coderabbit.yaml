@@ -13,6 +13,7 @@
 inheritance: true
 reviews:
   auto_review:
+    enabled: false
     base_branches:
       - "^next$"
     ignore_title_keywords:
