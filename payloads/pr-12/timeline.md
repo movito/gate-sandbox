@@ -16,3 +16,4 @@
 - `2026-12-06T10-52-40Z` **reviews**: 2 reviews: cursor[bot]:COMMENTED@e978237, coderabbitai[bot]:APPROVED@e978237
 - `2026-12-06T10-52-40Z` **issue_comments**: 4 comments by coderabbitai[bot], movito
 - `2026-12-06T10-52-40Z` **check_runs**: 4 check runs: listener=success(github-actions), CodeRabbit=success(coderabbitai), listener=success(github-actions), Cursor Bugbot=success(cursor)
+- `2026-12-06T12-31-14Z` **pull**: state=open draft=False merged=False mergeable_state=blocked auto_merge=off head=e978237

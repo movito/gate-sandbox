@@ -15,3 +15,4 @@
 - `2026-12-06T12-02-40Z` **reviews**: 2 reviews: cursor[bot]:COMMENTED@2ba4928, coderabbitai[bot]:COMMENTED@2ba4928
 - `2026-12-06T12-02-40Z` **issue_comments**: 3 comments by coderabbitai[bot], movito
 - `2026-12-06T12-02-40Z` **check_runs**: 8 check runs: listener=success(github-actions), listener=success(github-actions), listener=success(github-actions), CodeRabbit=success(coderabbitai), ci=success(github-actions), Cursor Bugbot=neutral(cursor), test=success(github-actions), sometimes=success(github-actions)
+- `2026-12-06T12-31-23Z` **pull**: state=open draft=False merged=False mergeable_state=unknown auto_merge=off head=2ba4928

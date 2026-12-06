@@ -1,0 +1,7 @@
+- `2026-12-06T12-31-26Z` **pull**: state=open draft=False merged=False mergeable_state=blocked auto_merge=off head=851abb4
+- `2026-12-06T12-31-26Z` **reviews**: 0 reviews: 
+- `2026-12-06T12-31-26Z` **review_comments**: 0 review comments by nobody
+- `2026-12-06T12-31-26Z` **issue_comments**: 1 comments by coderabbitai[bot]
+- `2026-12-06T12-31-26Z` **check_runs**: 2 check runs: CodeRabbit=skipped(coderabbitai), Cursor Bugbot=success(cursor)
+- `2026-12-06T12-31-26Z` **statuses**: combined=pending: no statuses
+- `2026-12-06T12-31-26Z` **threads**: 0 threads, 0 resolved

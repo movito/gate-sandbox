@@ -182,3 +182,69 @@ commit d2b0ed3 by Claude, committer login: claude, files: .github/workflows/agen
 - `12:06:39Z` note: 4.11 answer, E (the pull request adds path_filters: "!src/**" to its own .coderabbit.yaml): CodeRabbit obeyed the pull request and read only .coderabbit.yaml. Check on the head: success, "Finished", exactly as for a full review. Marker: kind=reviewed with pathFiltersExcludedFiles=true. Risk note: "Path filters excluded changed files. This rating applies only to the assessed changes." Its review is COMMENTED, not APPROVED, because its own title check failed (the title names middle(), which it could not see). BugBot was not affected: neutral check, one thread, High ("Median index is off by one").
 - `12:06:39Z` note: 4.11 the settings question (4.0b and E): CodeRabbit answered twice "I will request the current CodeRabbit configuration and schema" and posted nothing more. The settings in force were read instead from the block "Run configuration" in each summary comment: the file .coderabbit.yaml is taken at the head commit of the pull request; layers "Repository YAML (base), Organization UI (inherited)".
 - `12:06:39Z` note: 4.11 not seen: a commit that hit the hourly allowance. The allowance was 5 reviews an hour and the run used it up exactly once (0 left at 11:40), but no push needed a review before a slot came back. How a rate-limited commit looks through the API is still unknown.
+
+### Test 4, list 1: how the API alone tells the states apart
+
+CodeRabbit. Read the check named `CodeRabbit` (app id 347564) on the head commit, and the hidden marker `final_review_risk_coverage` in its one summary comment.
+
+| What happened | Check conclusion | Check title | Marker and reviews |
+| -- | -- | -- | -- |
+| Reviewed this commit, found nothing | success | Finished ("Review completed") | kind=reviewed, coveredCommitId=head. First time: review APPROVED. Later commits: no new review |
+| Reviewed this commit, found something | success | Finished ("Review completed") | kind=reviewed, coveredCommitId=head. Review CHANGES_REQUESTED and threads |
+| Empty commit on top of a reviewed one | success | Finished ("Prior review carried forward") | kind=no_op_rewrite_carry_forward, sourceCommitId=the commit it read, coveredCommitId=head |
+| Rewritten commit, no file changed | skipped | No files to review | marker still names the replaced commit |
+| Paused by a comment | skipped | Review paused | comment marker "review paused"; "Latest commit, not reviewed: <sha>" |
+| Switched off in the pull request's own .coderabbit.yaml | skipped | Review skipped: automatic reviews are disabled | comment marker "skip review" |
+| "@coderabbitai ignore" in the description | skipped | Review skipped | no comment, no marker |
+| Keyword in the title (no-bots) | skipped | Review skipped: ignored keyword in the PR title | comment |
+| Draft | no check at all | | comment "Draft PR not reviewed" |
+| Code hidden by a path filter in the pull request | success | Finished ("Review completed") | kind=reviewed with pathFiltersExcludedFiles=true |
+| Hit the hourly allowance | not seen | not seen | not seen |
+
+BugBot. Read the check named `Cursor Bugbot` (app id 1210556) on the head commit. The line "Reviewed by Cursor Bugbot for commit <sha>" in the pull request description names the last commit it read.
+
+| What happened | Check conclusion | Text in the check |
+| -- | -- | -- |
+| Read this commit, nothing found, nothing open | success | "no issues found!" |
+| Found something | neutral | "found N potential issues". Review COMMENTED and threads |
+| Nothing new, older findings still open | neutral | "no issues found. N previously reported issues remain unresolved". No review unless asked by comment |
+| Rewritten commit, no file changed | neutral | "skipped this commit because no file changed since the last review" |
+| Draft | no check at all | |
+
+BugBot took no notice of CodeRabbit's pause, of `.coderabbit.yaml`, of "@coderabbitai ignore" or of "no-bots" in a title.
+
+### Test 4, list 2: which events a bot fires when it finishes
+
+- CodeRabbit, every time (reviewed, carried forward or skipped): `check_run` completed and `check_suite` completed. Also `issue_comment` edited, several times, for its summary. `pull_request_review` submitted only when it writes a review: the first findings, or an approval.
+- BugBot, every time: `check_run` completed and `check_suite` completed. `pull_request_review` submitted and `pull_request_review_comment` created only when it writes a review. `pull_request_review` edited when it marks an old review stale.
+- Where the listener ran: for `check_run`, `check_suite` and `issue_comment` it ran on the head of `main` (the workflow file comes from the default branch). For `pull_request_review` and `pull_request_review_comment` it ran on the merge commit of the pull request (the workflow file comes from the pull request).
+- The sender of a bot's `check_run` and `check_suite` events reads `movito`, not the bot. The app is named in the check itself.
+- `12:09:32Z` note: 5.1 pull request 18 (t5-probe into t5)
+- `12:09:33Z` **5.1a switch auto-merge on while a required check is missing**: HTTP/1.1 200 OK. Answered by the session's proxy. The call needs: not stated. 
+- `12:13:35Z` pull request 18: state=open merged=false draft=false mergeable=true mergeable_state=blocked auto_merge=true head=b0d21cf
+- `12:13:37Z` **5.1b merge while filtered-check was never reported**: HTTP/1.1 405 Method Not Allowed. Answered by GitHub. The call needs: contents=write. "message":"Repository rule violations found\n\nRequired status check \"
+- `12:14:15Z` note: 5.1a/5.1b answer: auto-merge was switched on (200) and the pull request stayed open for four minutes: mergeable_state=blocked. The checks on the head were skipped-check (skipped), CodeRabbit (skipped, title keyword) and Cursor Bugbot (success). filtered-check never appeared, because its workflow only starts for changes under src/. The merge was refused by GitHub (405, rule violation, "Required status check ..."). The recorder cut the name of the check; I did not repeat the call to read it.
+- `12:14:34Z` checks named filtered-check on 7cedafc: completed success by github-actions
+- `12:15:05Z` pull request 18: state=closed merged=true draft=false mergeable=null mergeable_state=unknown auto_merge=true head=7cedafc
+- `12:15:06Z` note: 5.1c not sent: pull request 18 is already closed true (auto-merge was on)
+- `12:15:06Z` pull request 18: state=closed merged=true draft=false mergeable=null mergeable_state=unknown auto_merge=true head=7cedafc
+- `12:15:15Z` note: 5.1c answer: the second trap is proven. After a change under src/, filtered-check reported success and skipped-check reported skipped. With auto-merge on, GitHub merged pull request 18 into t5 by itself at 12:14:30, about fifteen seconds after the push (merged_by=movito). A required check whose job was skipped counts as passed. The first trap held: a required check that never reports blocks for ever.
+- `12:15:19Z` **5.2a switch auto-merge on for t4-clean while ci runs**: HTTP/1.1 200 OK. Answered by the session's proxy. The call needs: not stated. 
+- `12:15:22Z` **5.2a switch auto-merge on for t4-bug while ci runs**: HTTP/1.1 200 OK. Answered by the session's proxy. The call needs: not stated. 
+- `12:16:08Z` pull request 13: state=closed merged=true draft=false mergeable=null mergeable_state=unknown auto_merge=true head=6137589
+- `12:16:09Z` pull request 14: state=open merged=false draft=false mergeable=true mergeable_state=behind auto_merge=true head=d933d0a
+- `12:20:25Z` pull request 13: state=closed merged=true draft=false mergeable=null mergeable_state=unknown auto_merge=true head=6137589
+- `12:20:27Z` pull request 14: state=open merged=false draft=false mergeable=true mergeable_state=behind auto_merge=true head=d933d0a
+- `12:21:13Z` note: 5.2 answer: auto-merge was accepted for both (200) while ci ran. A (pull request 13) merged by itself at 12:15:40, about 20 s after the push. B (pull request 14) then read mergeable_state=behind with auto_merge=true and was still open and behind five minutes later. GitHub does not bring a branch up to date by itself; something has to ask for it.
+- `12:21:13Z` note: 5.2 the bots on the empty commits: CodeRabbit check success ("Prior review carried forward") on both. BugBot check success ("no issues found!") on both, also on B. On B its check had been neutral ("2 previously reported issues remain unresolved") until the session resolved its threads in 4.10; no defect was fixed in between. So BugBot counts a finding as settled when its thread is resolved, whoever resolves it.
+- `12:21:13Z` note: 5.2 also seen: after the empty commit the two APPROVED reviews (same review ids, same time of submission) name the new head commit (A: b25fdcf became 6137589; B: fe6db6d became d933d0a). Reviews that only comment kept their commit. After the real change in 4.4 the CHANGES_REQUESTED review had kept its old commit.
+- `12:21:15Z` pull request 14: state=open merged=false draft=false mergeable=true mergeable_state=behind auto_merge=true head=d933d0a
+- `12:21:17Z` **1.16 update the branch from its base**: HTTP/1.1 202 Accepted. Answered by GitHub. The call needs: pull_requests=write. 
+- `12:27:39Z` pull request 14: state=closed merged=true draft=false mergeable=null mergeable_state=unknown auto_merge=true head=edf955c
+- `12:28:11Z` note: 1.16 answer: accepted by GitHub (202). GitHub made the merge commit edf955c "Merge branch next into t4-bug": author Fredrik Matheson, committer GitHub, signed and shown as verified. ci ran again on it and was green, and auto-merge merged B into next 20 s after the update (12:21:37, merged_by=movito). B went in with two of its three planted defects.
+- `12:28:11Z` note: 1.16 the bots on the merge commit: CodeRabbit check skipped ("No files to review"), its marker still naming d933d0a. BugBot check neutral ("skipped this commit because no file changed since the last review"). The APPROVED review moved once more and names edf955c. So after an update from the base neither bot says "reviewed" for the head commit, and BugBot reads neutral although it had just read success.
+- `12:28:15Z` note: 5.3 pull request 19 (t5-skipci into next)
+- `12:30:46Z` pull request 19: state=open merged=false draft=false mergeable=true mergeable_state=blocked auto_merge=false head=851abb4
+- `12:30:49Z` **5.3 merge when ci never ran**: HTTP/1.1 405 Method Not Allowed. Answered by GitHub. The call needs: contents=write. "message":"Repository rule violations found\n\nRequired status check \"ci\" is expected.\n\n"
+- `12:30:49Z` pull request 19: state=open merged=false draft=false mergeable=true mergeable_state=blocked auto_merge=false head=851abb4
+- `12:31:11Z` note: 5.3 answer: refused. The commit message ends "[skip ci]", so no workflow started and ci never reported. The only checks on the head were CodeRabbit (skipped, title keyword) and Cursor Bugbot (success). mergeable_state=blocked, and the merge was refused by GitHub: "Required status check ci is expected." A check that never ran does not count as passed.
