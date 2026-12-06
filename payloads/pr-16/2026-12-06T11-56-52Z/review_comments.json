@@ -1,0 +1,74 @@
+[
+  {
+    "_links": {
+      "html": {
+        "href": "https://github.com/movito/gate-sandbox/pull/16#discussion_r4816622550"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/movito/gate-sandbox/pulls/16"
+      },
+      "self": {
+        "href": "https://api.github.com/repos/movito/gate-sandbox/pulls/comments/4816622550"
+      }
+    },
+    "author_association": "NONE",
+    "body": "### Dearest returns the lowest price\n\n**High Severity**\n\n<!-- DESCRIPTION START -->\n`dearest` is documented to return the highest price, but `sorted(prices)[0]` is the first element of an ascending sort, so it returns the lowest price instead. Callers that use this to pick the most expensive item will get the cheapest one.\n<!-- DESCRIPTION END -->\n\n<!-- BUGBOT_BUG_ID: 01dcabe8-5dd0-49af-be82-fdbfccdb07f2 -->\n\n<!-- LOCATIONS START\nsrc/extra.py#L1-L3\nLOCATIONS END -->\n<div><a href=\"https://cursor.com/open?link=eyJ2ZXJzaW9uIjoxLCJ0eXBlIjoiQlVHQk9UX0ZJWF9JTl9DVVJTT1IiLCJkYXRhIjp7InJlZGlzS2V5IjoiYnVnYm90Ojk3OTA1NDk5LTBlMmEtNDdiYi05YmViLTU4NjI3YzZkNjJkYSIsImVuY3J5cHRpb25LZXkiOiJDbTFLQUdMX1VkUlMtTkhQbWRDazh1RlhGczZ1TjdkUno1SnVadlNKSEZnIiwiYnJhbmNoIjoidDQtaWdub3JlIiwicmVwb093bmVyIjoibW92aXRvIiwicmVwb05hbWUiOiJnYXRlLXNhbmRib3giLCJwcm92aWRlciI6ImdpdGh1YiJ9fQ\" target=\"_blank\" rel=\"noopener noreferrer\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/fix-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/fix-in-cursor-light.png\"><img alt=\"Fix in Cursor\" width=\"115\" height=\"28\" src=\"https://cursor.com/assets/images/fix-in-cursor-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/agents?link=eyJ2ZXJzaW9uIjoxLCJ0eXBlIjoiQlVHQk9UX0ZJWF9JTl9XRUIiLCJkYXRhIjp7InJlZGlzS2V5IjoiYnVnYm90Ojk3OTA1NDk5LTBlMmEtNDdiYi05YmViLTU4NjI3YzZkNjJkYSIsImVuY3J5cHRpb25LZXkiOiJDbTFLQUdMX1VkUlMtTkhQbWRDazh1RlhGczZ1TjdkUno1SnVadlNKSEZnIiwiYnJhbmNoIjoidDQtaWdub3JlIiwicmVwb093bmVyIjoibW92aXRvIiwicmVwb05hbWUiOiJnYXRlLXNhbmRib3giLCJwck51bWJlciI6MTYsImNvbW1pdFNoYSI6Ijc3Mjc0ZmQ0MjI4N2ViYzMzNTZmNzVlZTY0YzNjNDY3ZGU5MTE3NTIiLCJwcm92aWRlciI6ImdpdGh1YiJ9fQ\" target=\"_blank\" rel=\"noopener noreferrer\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/fix-in-web-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/fix-in-web-light.png\"><img alt=\"Fix in Web\" width=\"99\" height=\"28\" src=\"https://cursor.com/assets/images/fix-in-web-dark.png\"></picture></a></div>\n\n\n<sup>Reviewed by [Cursor Bugbot](https://cursor.com/bugbot) for commit 77274fd42287ebc3356f75ee64c3c467de911752. Configure [here](https://www.cursor.com/dashboard/bugbot).</sup>\n",
+    "commit_id": "77274fd42287ebc3356f75ee64c3c467de911752",
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": [],
+    "created_at": "2026-12-06T11:53:56Z",
+    "diff_hunk": "@@ -0,0 +1,3 @@\n+def dearest(prices):\n+    \"\"\"Return the highest price.\"\"\"\n+    return sorted(prices)[0]",
+    "html_url": "https://github.com/movito/gate-sandbox/pull/16#discussion_r4816622550",
+    "id": 4816622550,
+    "is_copilot_code_review": false,
+    "line": 3,
+    "node_id": "PRRC_kwDOWIz8ns8AAAABHxfT1g",
+    "original_commit_id": "77274fd42287ebc3356f75ee64c3c467de911752",
+    "original_line": 3,
+    "original_position": 3,
+    "original_start_line": null,
+    "path": "src/extra.py",
+    "position": 3,
+    "pull_request_review_id": 6210491637,
+    "pull_request_url": "https://api.github.com/repos/movito/gate-sandbox/pulls/16",
+    "reactions": {
+      "+1": 0,
+      "-1": 0,
+      "confused": 0,
+      "eyes": 0,
+      "heart": 0,
+      "hooray": 0,
+      "laugh": 0,
+      "rocket": 0,
+      "total_count": 0,
+      "url": "https://api.github.com/repos/movito/gate-sandbox/pulls/comments/4816622550/reactions"
+    },
+    "side": "RIGHT",
+    "start_line": null,
+    "start_side": null,
+    "subject_type": "line",
+    "updated_at": "2026-12-06T11:53:56Z",
+    "url": "https://api.github.com/repos/movito/gate-sandbox/pulls/comments/4816622550",
+    "user": {
+      "avatar_url": "https://avatars.githubusercontent.com/in/1210556?v=4",
+      "events_url": "https://api.github.com/users/cursor%5Bbot%5D/events{/privacy}",
+      "followers_url": "https://api.github.com/users/cursor%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/cursor%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/cursor%5Bbot%5D/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/apps/cursor",
+      "id": 206951365,
+      "login": "cursor[bot]",
+      "node_id": "BOT_kgDODFXTxQ",
+      "organizations_url": "https://api.github.com/users/cursor%5Bbot%5D/orgs",
+      "received_events_url": "https://api.github.com/users/cursor%5Bbot%5D/received_events",
+      "repos_url": "https://api.github.com/users/cursor%5Bbot%5D/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/cursor%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/cursor%5Bbot%5D/subscriptions",
+      "type": "Bot",
+      "url": "https://api.github.com/users/cursor%5Bbot%5D",
+      "user_view_type": "public"
+    }
+  }
+]

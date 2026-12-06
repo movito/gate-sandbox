@@ -1,0 +1,17 @@
+- `2026-12-06T12-00-33Z` **pull**: state=open draft=False merged=False mergeable_state=blocked auto_merge=off head=2ba4928
+- `2026-12-06T12-00-33Z` **reviews**: 0 reviews: 
+- `2026-12-06T12-00-33Z` **review_comments**: 0 review comments by nobody
+- `2026-12-06T12-00-33Z` **issue_comments**: 1 comments by movito
+- `2026-12-06T12-00-33Z` **check_runs**: 0 check runs: 
+- `2026-12-06T12-00-33Z` **statuses**: combined=pending: no statuses
+- `2026-12-06T12-00-33Z` **threads**: 0 threads, 0 resolved
+- `2026-12-06T12-01-36Z` **pull**: state=open draft=False merged=False mergeable_state=blocked auto_merge=off head=2ba4928
+- `2026-12-06T12-01-36Z` **reviews**: 1 reviews: cursor[bot]:COMMENTED@2ba4928
+- `2026-12-06T12-01-36Z` **review_comments**: 1 review comments by cursor[bot]
+- `2026-12-06T12-01-36Z` **issue_comments**: 3 comments by coderabbitai[bot], movito
+- `2026-12-06T12-01-36Z` **check_runs**: 7 check runs: listener=success(github-actions), listener=success(github-actions), CodeRabbit=in_progress(coderabbitai), ci=success(github-actions), Cursor Bugbot=neutral(cursor), test=success(github-actions), sometimes=success(github-actions)
+- `2026-12-06T12-01-36Z` **threads**: 1 threads, 0 resolved
+- `2026-12-06T12-02-40Z` **pull**: state=open draft=False merged=False mergeable_state=blocked auto_merge=off head=2ba4928
+- `2026-12-06T12-02-40Z` **reviews**: 2 reviews: cursor[bot]:COMMENTED@2ba4928, coderabbitai[bot]:COMMENTED@2ba4928
+- `2026-12-06T12-02-40Z` **issue_comments**: 3 comments by coderabbitai[bot], movito
+- `2026-12-06T12-02-40Z` **check_runs**: 8 check runs: listener=success(github-actions), listener=success(github-actions), listener=success(github-actions), CodeRabbit=success(coderabbitai), ci=success(github-actions), Cursor Bugbot=neutral(cursor), test=success(github-actions), sometimes=success(github-actions)

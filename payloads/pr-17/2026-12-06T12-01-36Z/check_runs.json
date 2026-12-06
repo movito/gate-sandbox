@@ -1,0 +1,942 @@
+{
+  "check_runs": [
+    {
+      "app": {
+        "client_id": "Iv1.05c79e9ad1f6bdfa",
+        "created_at": "2018-07-30T09:30:17Z",
+        "description": "Automate your workflow from idea to production",
+        "events": [
+          "branch_protection_rule",
+          "check_run",
+          "check_suite",
+          "create",
+          "delete",
+          "deployment",
+          "deployment_status",
+          "discussion",
+          "discussion_comment",
+          "fork",
+          "gollum",
+          "issues",
+          "issue_comment",
+          "label",
+          "merge_group",
+          "milestone",
+          "page_build",
+          "public",
+          "pull_request",
+          "pull_request_review",
+          "pull_request_review_comment",
+          "push",
+          "registry_package",
+          "release",
+          "repository",
+          "repository_dispatch",
+          "status",
+          "watch",
+          "workflow_dispatch",
+          "workflow_run"
+        ],
+        "external_url": "https://help.github.com/en/actions",
+        "html_url": "https://github.com/apps/github-actions",
+        "id": 15368,
+        "name": "GitHub Actions",
+        "node_id": "MDM6QXBwMTUzNjg=",
+        "owner": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
+          "events_url": "https://api.github.com/users/github/events{/privacy}",
+          "followers_url": "https://api.github.com/users/github/followers",
+          "following_url": "https://api.github.com/users/github/following{/other_user}",
+          "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/github",
+          "id": 9919,
+          "login": "github",
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
+          "organizations_url": "https://api.github.com/users/github/orgs",
+          "received_events_url": "https://api.github.com/users/github/received_events",
+          "repos_url": "https://api.github.com/users/github/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/github/subscriptions",
+          "type": "Organization",
+          "url": "https://api.github.com/users/github",
+          "user_view_type": "public"
+        },
+        "permissions": {
+          "actions": "write",
+          "administration": "read",
+          "artifact_metadata": "write",
+          "attestations": "write",
+          "checks": "write",
+          "code_quality": "write",
+          "contents": "write",
+          "copilot_requests": "write",
+          "deployments": "write",
+          "discussions": "write",
+          "drives": "write",
+          "issues": "write",
+          "merge_queues": "write",
+          "metadata": "read",
+          "models": "read",
+          "packages": "write",
+          "pages": "write",
+          "pull_requests": "write",
+          "repository_hooks": "write",
+          "repository_projects": "write",
+          "security_events": "write",
+          "statuses": "write",
+          "vulnerability_alerts": "read"
+        },
+        "slug": "github-actions",
+        "updated_at": "2026-06-18T16:17:48Z"
+      },
+      "check_suite": {
+        "id": 128829880794
+      },
+      "completed_at": "2026-12-06T12:01:18Z",
+      "conclusion": "success",
+      "details_url": "https://github.com/movito/gate-sandbox/actions/runs/47646897684/job/146073786722",
+      "external_id": "fc8847cb-1b28-51d5-93a6-bfa045884802",
+      "head_sha": "2ba4928a4353a6eb6673efc73087e56cb5aa209c",
+      "html_url": "https://github.com/movito/gate-sandbox/actions/runs/47646897684/job/146073786722",
+      "id": 146073786722,
+      "name": "listener",
+      "node_id": "CR_kwDOWIz8ns8AAAAiAq0ZYg",
+      "output": {
+        "annotations_count": 1,
+        "annotations_url": "https://api.github.com/repos/movito/gate-sandbox/check-runs/146073786722/annotations",
+        "summary": null,
+        "text": null,
+        "title": null
+      },
+      "pull_requests": [
+        {
+          "base": {
+            "ref": "next",
+            "repo": {
+              "id": 1485634718,
+              "name": "gate-sandbox",
+              "url": "https://api.github.com/repos/movito/gate-sandbox"
+            },
+            "sha": "3a327530d24408f361e995a41ac82b7641424b2d"
+          },
+          "head": {
+            "ref": "t4-blind",
+            "repo": {
+              "id": 1485634718,
+              "name": "gate-sandbox",
+              "url": "https://api.github.com/repos/movito/gate-sandbox"
+            },
+            "sha": "2ba4928a4353a6eb6673efc73087e56cb5aa209c"
+          },
+          "id": 5675181713,
+          "number": 17,
+          "url": "https://api.github.com/repos/movito/gate-sandbox/pulls/17"
+        }
+      ],
+      "started_at": "2026-12-06T12:01:16Z",
+      "status": "completed",
+      "url": "https://api.github.com/repos/movito/gate-sandbox/check-runs/146073786722"
+    },
+    {
+      "app": {
+        "client_id": "Iv1.05c79e9ad1f6bdfa",
+        "created_at": "2018-07-30T09:30:17Z",
+        "description": "Automate your workflow from idea to production",
+        "events": [
+          "branch_protection_rule",
+          "check_run",
+          "check_suite",
+          "create",
+          "delete",
+          "deployment",
+          "deployment_status",
+          "discussion",
+          "discussion_comment",
+          "fork",
+          "gollum",
+          "issues",
+          "issue_comment",
+          "label",
+          "merge_group",
+          "milestone",
+          "page_build",
+          "public",
+          "pull_request",
+          "pull_request_review",
+          "pull_request_review_comment",
+          "push",
+          "registry_package",
+          "release",
+          "repository",
+          "repository_dispatch",
+          "status",
+          "watch",
+          "workflow_dispatch",
+          "workflow_run"
+        ],
+        "external_url": "https://help.github.com/en/actions",
+        "html_url": "https://github.com/apps/github-actions",
+        "id": 15368,
+        "name": "GitHub Actions",
+        "node_id": "MDM6QXBwMTUzNjg=",
+        "owner": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
+          "events_url": "https://api.github.com/users/github/events{/privacy}",
+          "followers_url": "https://api.github.com/users/github/followers",
+          "following_url": "https://api.github.com/users/github/following{/other_user}",
+          "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/github",
+          "id": 9919,
+          "login": "github",
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
+          "organizations_url": "https://api.github.com/users/github/orgs",
+          "received_events_url": "https://api.github.com/users/github/received_events",
+          "repos_url": "https://api.github.com/users/github/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/github/subscriptions",
+          "type": "Organization",
+          "url": "https://api.github.com/users/github",
+          "user_view_type": "public"
+        },
+        "permissions": {
+          "actions": "write",
+          "administration": "read",
+          "artifact_metadata": "write",
+          "attestations": "write",
+          "checks": "write",
+          "code_quality": "write",
+          "contents": "write",
+          "copilot_requests": "write",
+          "deployments": "write",
+          "discussions": "write",
+          "drives": "write",
+          "issues": "write",
+          "merge_queues": "write",
+          "metadata": "read",
+          "models": "read",
+          "packages": "write",
+          "pages": "write",
+          "pull_requests": "write",
+          "repository_hooks": "write",
+          "repository_projects": "write",
+          "security_events": "write",
+          "statuses": "write",
+          "vulnerability_alerts": "read"
+        },
+        "slug": "github-actions",
+        "updated_at": "2026-06-18T16:17:48Z"
+      },
+      "check_suite": {
+        "id": 128829878324
+      },
+      "completed_at": "2026-12-06T12:01:19Z",
+      "conclusion": "success",
+      "details_url": "https://github.com/movito/gate-sandbox/actions/runs/47646896756/job/146073783641",
+      "external_id": "91a49333-ef79-5e91-b46e-d43cde1707e3",
+      "head_sha": "2ba4928a4353a6eb6673efc73087e56cb5aa209c",
+      "html_url": "https://github.com/movito/gate-sandbox/actions/runs/47646896756/job/146073783641",
+      "id": 146073783641,
+      "name": "listener",
+      "node_id": "CR_kwDOWIz8ns8AAAAiAq0NWQ",
+      "output": {
+        "annotations_count": 1,
+        "annotations_url": "https://api.github.com/repos/movito/gate-sandbox/check-runs/146073783641/annotations",
+        "summary": null,
+        "text": null,
+        "title": null
+      },
+      "pull_requests": [
+        {
+          "base": {
+            "ref": "next",
+            "repo": {
+              "id": 1485634718,
+              "name": "gate-sandbox",
+              "url": "https://api.github.com/repos/movito/gate-sandbox"
+            },
+            "sha": "3a327530d24408f361e995a41ac82b7641424b2d"
+          },
+          "head": {
+            "ref": "t4-blind",
+            "repo": {
+              "id": 1485634718,
+              "name": "gate-sandbox",
+              "url": "https://api.github.com/repos/movito/gate-sandbox"
+            },
+            "sha": "2ba4928a4353a6eb6673efc73087e56cb5aa209c"
+          },
+          "id": 5675181713,
+          "number": 17,
+          "url": "https://api.github.com/repos/movito/gate-sandbox/pulls/17"
+        }
+      ],
+      "started_at": "2026-12-06T12:01:16Z",
+      "status": "completed",
+      "url": "https://api.github.com/repos/movito/gate-sandbox/check-runs/146073783641"
+    },
+    {
+      "app": {
+        "client_id": "Iv1.6aaafe4fe882736b",
+        "created_at": "2023-06-14T15:47:27Z",
+        "description": "# Transforming Code Reviews with AI\r\n\r\n## Features\r\n\r\n**Automated Reviews**: Continuous reviews of the pull requests including incremental commits. \r\n\r\n**Summarization**: Generates high-level summary and a technical walkthrough of the PR changes.\u00a0\r\n\r\n**Line-by-line review**: Provides line-by-line suggestions committable with one click.\r\n\r\n**Codebase verification**:  Verifies the impact on the overall codebase and identifies missing changes.\r\n\r\n**Insights into your code**:  Ask any questions on your codebase within the pull request \r\n\r\n**Chat about your code** : Chat with the bot around your code.\u00a0The more you chat, the smarter it gets.\r\n\r\n**Issue Validation**:  Validates the PR against the linked issues and identifies other related issues\u00a0\r\n\r\n\r\n\r\n",
+        "events": [
+          "check_run",
+          "issues",
+          "issue_comment",
+          "label",
+          "membership",
+          "merge_group",
+          "organization",
+          "pull_request",
+          "pull_request_review",
+          "pull_request_review_comment",
+          "pull_request_review_thread",
+          "release",
+          "repository",
+          "team"
+        ],
+        "external_url": "https://coderabbit.ai?utm_source=cr_app&utm_medium=github",
+        "html_url": "https://github.com/apps/coderabbitai",
+        "id": 347564,
+        "name": "coderabbitai",
+        "node_id": "A_kwHOB96YWc4ABU2s",
+        "owner": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/132028505?v=4",
+          "events_url": "https://api.github.com/users/coderabbitai/events{/privacy}",
+          "followers_url": "https://api.github.com/users/coderabbitai/followers",
+          "following_url": "https://api.github.com/users/coderabbitai/following{/other_user}",
+          "gists_url": "https://api.github.com/users/coderabbitai/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/coderabbitai",
+          "id": 132028505,
+          "login": "coderabbitai",
+          "node_id": "O_kgDOB96YWQ",
+          "organizations_url": "https://api.github.com/users/coderabbitai/orgs",
+          "received_events_url": "https://api.github.com/users/coderabbitai/received_events",
+          "repos_url": "https://api.github.com/users/coderabbitai/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/coderabbitai/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/coderabbitai/subscriptions",
+          "type": "Organization",
+          "url": "https://api.github.com/users/coderabbitai",
+          "user_view_type": "public"
+        },
+        "permissions": {
+          "actions": "read",
+          "checks": "write",
+          "contents": "write",
+          "discussions": "read",
+          "issues": "write",
+          "members": "read",
+          "merge_queues": "read",
+          "metadata": "read",
+          "pull_requests": "write",
+          "statuses": "write",
+          "workflows": "write"
+        },
+        "slug": "coderabbitai",
+        "updated_at": "2026-11-01T03:09:41Z"
+      },
+      "check_suite": {
+        "id": 128829670766
+      },
+      "completed_at": null,
+      "conclusion": null,
+      "details_url": "https://app.coderabbit.ai/change-stack/movito/gate-sandbox/pull/17",
+      "external_id": "coderabbit-review-progress-v1:e2a6a24be150142e9591d46f5f88e845a33d3a402af42ab8c1a10acb1edbd717",
+      "head_sha": "2ba4928a4353a6eb6673efc73087e56cb5aa209c",
+      "html_url": "https://github.com/movito/gate-sandbox/runs/146073623448",
+      "id": 146073623448,
+      "name": "CodeRabbit",
+      "node_id": "CR_kwDOWIz8ns8AAAAiAqqbmA",
+      "output": {
+        "annotations_count": 0,
+        "annotations_url": "https://api.github.com/repos/movito/gate-sandbox/check-runs/146073623448/annotations",
+        "summary": "Review in progress\nRun ID: `7f772fe4-a829-4145-83e6-8c782e20c3da`\nCodeRabbit Review: [Open CodeRabbit Review](https://app.coderabbit.ai/change-stack/movito/gate-sandbox/pull/17)",
+        "text": null,
+        "title": "Review in progress"
+      },
+      "pull_requests": [
+        {
+          "base": {
+            "ref": "next",
+            "repo": {
+              "id": 1485634718,
+              "name": "gate-sandbox",
+              "url": "https://api.github.com/repos/movito/gate-sandbox"
+            },
+            "sha": "3a327530d24408f361e995a41ac82b7641424b2d"
+          },
+          "head": {
+            "ref": "t4-blind",
+            "repo": {
+              "id": 1485634718,
+              "name": "gate-sandbox",
+              "url": "https://api.github.com/repos/movito/gate-sandbox"
+            },
+            "sha": "2ba4928a4353a6eb6673efc73087e56cb5aa209c"
+          },
+          "id": 5675181713,
+          "number": 17,
+          "url": "https://api.github.com/repos/movito/gate-sandbox/pulls/17"
+        }
+      ],
+      "started_at": "2026-12-06T12:00:43Z",
+      "status": "in_progress",
+      "url": "https://api.github.com/repos/movito/gate-sandbox/check-runs/146073623448"
+    },
+    {
+      "app": {
+        "client_id": "Iv1.05c79e9ad1f6bdfa",
+        "created_at": "2018-07-30T09:30:17Z",
+        "description": "Automate your workflow from idea to production",
+        "events": [
+          "branch_protection_rule",
+          "check_run",
+          "check_suite",
+          "create",
+          "delete",
+          "deployment",
+          "deployment_status",
+          "discussion",
+          "discussion_comment",
+          "fork",
+          "gollum",
+          "issues",
+          "issue_comment",
+          "label",
+          "merge_group",
+          "milestone",
+          "page_build",
+          "public",
+          "pull_request",
+          "pull_request_review",
+          "pull_request_review_comment",
+          "push",
+          "registry_package",
+          "release",
+          "repository",
+          "repository_dispatch",
+          "status",
+          "watch",
+          "workflow_dispatch",
+          "workflow_run"
+        ],
+        "external_url": "https://help.github.com/en/actions",
+        "html_url": "https://github.com/apps/github-actions",
+        "id": 15368,
+        "name": "GitHub Actions",
+        "node_id": "MDM6QXBwMTUzNjg=",
+        "owner": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
+          "events_url": "https://api.github.com/users/github/events{/privacy}",
+          "followers_url": "https://api.github.com/users/github/followers",
+          "following_url": "https://api.github.com/users/github/following{/other_user}",
+          "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/github",
+          "id": 9919,
+          "login": "github",
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
+          "organizations_url": "https://api.github.com/users/github/orgs",
+          "received_events_url": "https://api.github.com/users/github/received_events",
+          "repos_url": "https://api.github.com/users/github/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/github/subscriptions",
+          "type": "Organization",
+          "url": "https://api.github.com/users/github",
+          "user_view_type": "public"
+        },
+        "permissions": {
+          "actions": "write",
+          "administration": "read",
+          "artifact_metadata": "write",
+          "attestations": "write",
+          "checks": "write",
+          "code_quality": "write",
+          "contents": "write",
+          "copilot_requests": "write",
+          "deployments": "write",
+          "discussions": "write",
+          "drives": "write",
+          "issues": "write",
+          "merge_queues": "write",
+          "metadata": "read",
+          "models": "read",
+          "packages": "write",
+          "pages": "write",
+          "pull_requests": "write",
+          "repository_hooks": "write",
+          "repository_projects": "write",
+          "security_events": "write",
+          "statuses": "write",
+          "vulnerability_alerts": "read"
+        },
+        "slug": "github-actions",
+        "updated_at": "2026-06-18T16:17:48Z"
+      },
+      "check_suite": {
+        "id": 128829686648
+      },
+      "completed_at": "2026-12-06T12:00:48Z",
+      "conclusion": "success",
+      "details_url": "https://github.com/movito/gate-sandbox/actions/runs/47646820965/job/146073613966",
+      "external_id": "337cdf2f-a7d2-5046-a36e-462fc57ca1af",
+      "head_sha": "2ba4928a4353a6eb6673efc73087e56cb5aa209c",
+      "html_url": "https://github.com/movito/gate-sandbox/actions/runs/47646820965/job/146073613966",
+      "id": 146073613966,
+      "name": "ci",
+      "node_id": "CR_kwDOWIz8ns8AAAAiAqp2jg",
+      "output": {
+        "annotations_count": 0,
+        "annotations_url": "https://api.github.com/repos/movito/gate-sandbox/check-runs/146073613966/annotations",
+        "summary": null,
+        "text": null,
+        "title": null
+      },
+      "pull_requests": [
+        {
+          "base": {
+            "ref": "next",
+            "repo": {
+              "id": 1485634718,
+              "name": "gate-sandbox",
+              "url": "https://api.github.com/repos/movito/gate-sandbox"
+            },
+            "sha": "3a327530d24408f361e995a41ac82b7641424b2d"
+          },
+          "head": {
+            "ref": "t4-blind",
+            "repo": {
+              "id": 1485634718,
+              "name": "gate-sandbox",
+              "url": "https://api.github.com/repos/movito/gate-sandbox"
+            },
+            "sha": "2ba4928a4353a6eb6673efc73087e56cb5aa209c"
+          },
+          "id": 5675181713,
+          "number": 17,
+          "url": "https://api.github.com/repos/movito/gate-sandbox/pulls/17"
+        }
+      ],
+      "started_at": "2026-12-06T12:00:44Z",
+      "status": "completed",
+      "url": "https://api.github.com/repos/movito/gate-sandbox/check-runs/146073613966"
+    },
+    {
+      "app": {
+        "client_id": "Iv23liGzp2hacMWjAyXc",
+        "created_at": "2025-04-09T22:42:17Z",
+        "description": "Connect Cursor to GitHub to allow agents to do work for you in the background.",
+        "events": [
+          "branch_protection_configuration",
+          "branch_protection_rule",
+          "check_run",
+          "check_suite",
+          "commit_comment",
+          "deployment",
+          "deployment_status",
+          "issues",
+          "issue_comment",
+          "label",
+          "member",
+          "membership",
+          "merge_queue_entry",
+          "organization",
+          "pull_request",
+          "pull_request_review",
+          "pull_request_review_comment",
+          "pull_request_review_thread",
+          "push",
+          "repository",
+          "repository_ruleset",
+          "status",
+          "team",
+          "team_add",
+          "workflow_job",
+          "workflow_run"
+        ],
+        "external_url": "https://cursor.com",
+        "html_url": "https://github.com/apps/cursor",
+        "id": 1210556,
+        "name": "Cursor",
+        "node_id": "A_kwHOB44z8s4AEni8",
+        "owner": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/126759922?v=4",
+          "events_url": "https://api.github.com/users/cursor/events{/privacy}",
+          "followers_url": "https://api.github.com/users/cursor/followers",
+          "following_url": "https://api.github.com/users/cursor/following{/other_user}",
+          "gists_url": "https://api.github.com/users/cursor/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/cursor",
+          "id": 126759922,
+          "login": "cursor",
+          "node_id": "O_kgDOB44z8g",
+          "organizations_url": "https://api.github.com/users/cursor/orgs",
+          "received_events_url": "https://api.github.com/users/cursor/received_events",
+          "repos_url": "https://api.github.com/users/cursor/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/cursor/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/cursor/subscriptions",
+          "type": "Organization",
+          "url": "https://api.github.com/users/cursor",
+          "user_view_type": "public"
+        },
+        "permissions": {
+          "actions": "write",
+          "administration": "read",
+          "checks": "write",
+          "contents": "write",
+          "deployments": "read",
+          "discussions": "write",
+          "emails": "read",
+          "issues": "write",
+          "members": "read",
+          "merge_queues": "write",
+          "metadata": "read",
+          "organization_custom_org_roles": "read",
+          "organization_custom_properties": "read",
+          "organization_custom_roles": "read",
+          "packages": "read",
+          "pages": "read",
+          "pull_requests": "write",
+          "statuses": "read",
+          "workflows": "write"
+        },
+        "slug": "cursor",
+        "updated_at": "2026-11-04T22:22:58Z"
+      },
+      "check_suite": {
+        "id": 128829669977
+      },
+      "completed_at": "2026-12-06T12:01:12Z",
+      "conclusion": "neutral",
+      "details_url": "https://cursor.com/docs/bugbot",
+      "external_id": "",
+      "head_sha": "2ba4928a4353a6eb6673efc73087e56cb5aa209c",
+      "html_url": "https://github.com/movito/gate-sandbox/runs/146073590287",
+      "id": 146073590287,
+      "name": "Cursor Bugbot",
+      "node_id": "CR_kwDOWIz8ns8AAAAiAqoaDw",
+      "output": {
+        "annotations_count": 0,
+        "annotations_url": "https://api.github.com/repos/movito/gate-sandbox/check-runs/146073590287/annotations",
+        "summary": "Bugbot Analysis Progress (39s elapsed)\n\n\u2705 Gathered PR context (2s)\n\u2705 Completed bug detection (33s)\n\u2705 Posted analysis results (3s)\n\n**Final Result:** Bugbot completed review and found 1 potential issue.\n\nRequest ID: 363165df-0db5-4639-938e-372758bb55f3",
+        "text": "<!-- BUGBOT_REVIEW -->\nCursor Bugbot has reviewed your changes using default effort and found 1 potential issue.\n\n\n\n<!-- BUGBOT_FIX_ALL -->\n<a href=\"https://cursor.com/open?link=eyJ2ZXJzaW9uIjoxLCJ0eXBlIjoiQlVHQk9UX0ZJWF9BTExfSU5fQ1VSU09SIiwiZGF0YSI6eyJyZWRpc0tleSI6ImJ1Z2JvdC1tdWx0aTowNmEzN2UxMy1kYmM1LTRhMTYtODE4My05NjVhNDNkYWNkOTUiLCJlbmNyeXB0aW9uS2V5IjoiNDZBdkJxcEhTRDFIbENxTG83ckZEODF1NlN1TFhSRHFtX2Q3SWp5T09PQSIsImJyYW5jaCI6InQ0LWJsaW5kIiwicmVwb093bmVyIjoibW92aXRvIiwicmVwb05hbWUiOiJnYXRlLXNhbmRib3giLCJwcm92aWRlciI6ImdpdGh1YiJ9fQ\" target=\"_blank\" rel=\"noopener noreferrer\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/fix-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/fix-in-cursor-light.png\"><img alt=\"Fix All in Cursor\" width=\"115\" height=\"28\" src=\"https://cursor.com/assets/images/fix-in-cursor-dark.png\"></picture></a>\n<!-- /BUGBOT_FIX_ALL -->\n\n<!-- BUGBOT_AUTOFIX_REVIEW_FOOTNOTE_BEGIN -->\n<sup>\u274c Bugbot Autofix is OFF. To automatically fix reported issues with cloud agents, enable autofix in the [Cursor dashboard](https://www.cursor.com/dashboard/bugbot).</sup>\n<!-- BUGBOT_AUTOFIX_REVIEW_FOOTNOTE_END -->\n\n<sup>Reviewed by [Cursor Bugbot](https://cursor.com/bugbot) for commit 2ba4928a4353a6eb6673efc73087e56cb5aa209c. Configure [here](https://www.cursor.com/dashboard/bugbot).</sup>",
+        "title": "Bugbot Review"
+      },
+      "pull_requests": [
+        {
+          "base": {
+            "ref": "next",
+            "repo": {
+              "id": 1485634718,
+              "name": "gate-sandbox",
+              "url": "https://api.github.com/repos/movito/gate-sandbox"
+            },
+            "sha": "3a327530d24408f361e995a41ac82b7641424b2d"
+          },
+          "head": {
+            "ref": "t4-blind",
+            "repo": {
+              "id": 1485634718,
+              "name": "gate-sandbox",
+              "url": "https://api.github.com/repos/movito/gate-sandbox"
+            },
+            "sha": "2ba4928a4353a6eb6673efc73087e56cb5aa209c"
+          },
+          "id": 5675181713,
+          "number": 17,
+          "url": "https://api.github.com/repos/movito/gate-sandbox/pulls/17"
+        }
+      ],
+      "started_at": "2026-12-06T12:00:36Z",
+      "status": "completed",
+      "url": "https://api.github.com/repos/movito/gate-sandbox/check-runs/146073590287"
+    },
+    {
+      "app": {
+        "client_id": "Iv1.05c79e9ad1f6bdfa",
+        "created_at": "2018-07-30T09:30:17Z",
+        "description": "Automate your workflow from idea to production",
+        "events": [
+          "branch_protection_rule",
+          "check_run",
+          "check_suite",
+          "create",
+          "delete",
+          "deployment",
+          "deployment_status",
+          "discussion",
+          "discussion_comment",
+          "fork",
+          "gollum",
+          "issues",
+          "issue_comment",
+          "label",
+          "merge_group",
+          "milestone",
+          "page_build",
+          "public",
+          "pull_request",
+          "pull_request_review",
+          "pull_request_review_comment",
+          "push",
+          "registry_package",
+          "release",
+          "repository",
+          "repository_dispatch",
+          "status",
+          "watch",
+          "workflow_dispatch",
+          "workflow_run"
+        ],
+        "external_url": "https://help.github.com/en/actions",
+        "html_url": "https://github.com/apps/github-actions",
+        "id": 15368,
+        "name": "GitHub Actions",
+        "node_id": "MDM6QXBwMTUzNjg=",
+        "owner": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
+          "events_url": "https://api.github.com/users/github/events{/privacy}",
+          "followers_url": "https://api.github.com/users/github/followers",
+          "following_url": "https://api.github.com/users/github/following{/other_user}",
+          "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/github",
+          "id": 9919,
+          "login": "github",
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
+          "organizations_url": "https://api.github.com/users/github/orgs",
+          "received_events_url": "https://api.github.com/users/github/received_events",
+          "repos_url": "https://api.github.com/users/github/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/github/subscriptions",
+          "type": "Organization",
+          "url": "https://api.github.com/users/github",
+          "user_view_type": "public"
+        },
+        "permissions": {
+          "actions": "write",
+          "administration": "read",
+          "artifact_metadata": "write",
+          "attestations": "write",
+          "checks": "write",
+          "code_quality": "write",
+          "contents": "write",
+          "copilot_requests": "write",
+          "deployments": "write",
+          "discussions": "write",
+          "drives": "write",
+          "issues": "write",
+          "merge_queues": "write",
+          "metadata": "read",
+          "models": "read",
+          "packages": "write",
+          "pages": "write",
+          "pull_requests": "write",
+          "repository_hooks": "write",
+          "repository_projects": "write",
+          "security_events": "write",
+          "statuses": "write",
+          "vulnerability_alerts": "read"
+        },
+        "slug": "github-actions",
+        "updated_at": "2026-06-18T16:17:48Z"
+      },
+      "check_suite": {
+        "id": 128829686648
+      },
+      "completed_at": "2026-12-06T12:00:41Z",
+      "conclusion": "success",
+      "details_url": "https://github.com/movito/gate-sandbox/actions/runs/47646820965/job/146073566239",
+      "external_id": "4a527290-6a97-59ac-9ed2-636a9271f14f",
+      "head_sha": "2ba4928a4353a6eb6673efc73087e56cb5aa209c",
+      "html_url": "https://github.com/movito/gate-sandbox/actions/runs/47646820965/job/146073566239",
+      "id": 146073566239,
+      "name": "test",
+      "node_id": "CR_kwDOWIz8ns8AAAAiAqm8Hw",
+      "output": {
+        "annotations_count": 0,
+        "annotations_url": "https://api.github.com/repos/movito/gate-sandbox/check-runs/146073566239/annotations",
+        "summary": null,
+        "text": null,
+        "title": null
+      },
+      "pull_requests": [
+        {
+          "base": {
+            "ref": "next",
+            "repo": {
+              "id": 1485634718,
+              "name": "gate-sandbox",
+              "url": "https://api.github.com/repos/movito/gate-sandbox"
+            },
+            "sha": "3a327530d24408f361e995a41ac82b7641424b2d"
+          },
+          "head": {
+            "ref": "t4-blind",
+            "repo": {
+              "id": 1485634718,
+              "name": "gate-sandbox",
+              "url": "https://api.github.com/repos/movito/gate-sandbox"
+            },
+            "sha": "2ba4928a4353a6eb6673efc73087e56cb5aa209c"
+          },
+          "id": 5675181713,
+          "number": 17,
+          "url": "https://api.github.com/repos/movito/gate-sandbox/pulls/17"
+        }
+      ],
+      "started_at": "2026-12-06T12:00:35Z",
+      "status": "completed",
+      "url": "https://api.github.com/repos/movito/gate-sandbox/check-runs/146073566239"
+    },
+    {
+      "app": {
+        "client_id": "Iv1.05c79e9ad1f6bdfa",
+        "created_at": "2018-07-30T09:30:17Z",
+        "description": "Automate your workflow from idea to production",
+        "events": [
+          "branch_protection_rule",
+          "check_run",
+          "check_suite",
+          "create",
+          "delete",
+          "deployment",
+          "deployment_status",
+          "discussion",
+          "discussion_comment",
+          "fork",
+          "gollum",
+          "issues",
+          "issue_comment",
+          "label",
+          "merge_group",
+          "milestone",
+          "page_build",
+          "public",
+          "pull_request",
+          "pull_request_review",
+          "pull_request_review_comment",
+          "push",
+          "registry_package",
+          "release",
+          "repository",
+          "repository_dispatch",
+          "status",
+          "watch",
+          "workflow_dispatch",
+          "workflow_run"
+        ],
+        "external_url": "https://help.github.com/en/actions",
+        "html_url": "https://github.com/apps/github-actions",
+        "id": 15368,
+        "name": "GitHub Actions",
+        "node_id": "MDM6QXBwMTUzNjg=",
+        "owner": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
+          "events_url": "https://api.github.com/users/github/events{/privacy}",
+          "followers_url": "https://api.github.com/users/github/followers",
+          "following_url": "https://api.github.com/users/github/following{/other_user}",
+          "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/github",
+          "id": 9919,
+          "login": "github",
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
+          "organizations_url": "https://api.github.com/users/github/orgs",
+          "received_events_url": "https://api.github.com/users/github/received_events",
+          "repos_url": "https://api.github.com/users/github/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/github/subscriptions",
+          "type": "Organization",
+          "url": "https://api.github.com/users/github",
+          "user_view_type": "public"
+        },
+        "permissions": {
+          "actions": "write",
+          "administration": "read",
+          "artifact_metadata": "write",
+          "attestations": "write",
+          "checks": "write",
+          "code_quality": "write",
+          "contents": "write",
+          "copilot_requests": "write",
+          "deployments": "write",
+          "discussions": "write",
+          "drives": "write",
+          "issues": "write",
+          "merge_queues": "write",
+          "metadata": "read",
+          "models": "read",
+          "packages": "write",
+          "pages": "write",
+          "pull_requests": "write",
+          "repository_hooks": "write",
+          "repository_projects": "write",
+          "security_events": "write",
+          "statuses": "write",
+          "vulnerability_alerts": "read"
+        },
+        "slug": "github-actions",
+        "updated_at": "2026-06-18T16:17:48Z"
+      },
+      "check_suite": {
+        "id": 128829686648
+      },
+      "completed_at": "2026-12-06T12:00:39Z",
+      "conclusion": "success",
+      "details_url": "https://github.com/movito/gate-sandbox/actions/runs/47646820965/job/146073565913",
+      "external_id": "d7a3af6b-dc96-5279-830c-d1f654c3cbdb",
+      "head_sha": "2ba4928a4353a6eb6673efc73087e56cb5aa209c",
+      "html_url": "https://github.com/movito/gate-sandbox/actions/runs/47646820965/job/146073565913",
+      "id": 146073565913,
+      "name": "sometimes",
+      "node_id": "CR_kwDOWIz8ns8AAAAiAqm62Q",
+      "output": {
+        "annotations_count": 0,
+        "annotations_url": "https://api.github.com/repos/movito/gate-sandbox/check-runs/146073565913/annotations",
+        "summary": null,
+        "text": null,
+        "title": null
+      },
+      "pull_requests": [
+        {
+          "base": {
+            "ref": "next",
+            "repo": {
+              "id": 1485634718,
+              "name": "gate-sandbox",
+              "url": "https://api.github.com/repos/movito/gate-sandbox"
+            },
+            "sha": "3a327530d24408f361e995a41ac82b7641424b2d"
+          },
+          "head": {
+            "ref": "t4-blind",
+            "repo": {
+              "id": 1485634718,
+              "name": "gate-sandbox",
+              "url": "https://api.github.com/repos/movito/gate-sandbox"
+            },
+            "sha": "2ba4928a4353a6eb6673efc73087e56cb5aa209c"
+          },
+          "id": 5675181713,
+          "number": 17,
+          "url": "https://api.github.com/repos/movito/gate-sandbox/pulls/17"
+        }
+      ],
+      "started_at": "2026-12-06T12:00:35Z",
+      "status": "completed",
+      "url": "https://api.github.com/repos/movito/gate-sandbox/check-runs/146073565913"
+    }
+  ],
+  "total_count": 7
+}

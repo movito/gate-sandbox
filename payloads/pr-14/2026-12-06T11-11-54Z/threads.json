@@ -1,0 +1,57 @@
+[
+  {
+    "comment_ids": [
+      4816445764
+    ],
+    "line": 3,
+    "outdated": false,
+    "path": "src/pricing.py",
+    "resolved": false
+  },
+  {
+    "comment_ids": [
+      4816445770
+    ],
+    "line": 9,
+    "outdated": false,
+    "path": "src/pricing.py",
+    "resolved": false
+  },
+  {
+    "comment_ids": [
+      4816445772
+    ],
+    "line": 9,
+    "outdated": false,
+    "path": "src/pricing.py",
+    "resolved": false
+  },
+  {
+    "comment_ids": [
+      4816454744,
+      4816468980
+    ],
+    "line": 2,
+    "outdated": false,
+    "path": "src/pricing.py",
+    "resolved": false
+  },
+  {
+    "comment_ids": [
+      4816454746
+    ],
+    "line": 7,
+    "outdated": false,
+    "path": "src/pricing.py",
+    "resolved": false
+  },
+  {
+    "comment_ids": [
+      4816454758
+    ],
+    "line": 8,
+    "outdated": false,
+    "path": "src/pricing.py",
+    "resolved": false
+  }
+]

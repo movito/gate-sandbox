@@ -1,0 +1,44 @@
+[
+  {
+    "_links": {
+      "html": {
+        "href": "https://github.com/movito/gate-sandbox/pull/13#pullrequestreview-6210223117"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/movito/gate-sandbox/pulls/13"
+      }
+    },
+    "author_association": "NONE",
+    "body": "",
+    "commit_id": "b25fdcf3e9f06bf6647c3ada30e60cb4369f6d7c",
+    "copilot_code_review_effort": null,
+    "html_url": "https://github.com/movito/gate-sandbox/pull/13#pullrequestreview-6210223117",
+    "id": 6210223117,
+    "is_copilot_code_review": false,
+    "node_id": "PRR_kwDOWIz8ns8AAAABcih8DQ",
+    "pull_request_url": "https://api.github.com/repos/movito/gate-sandbox/pulls/13",
+    "state": "APPROVED",
+    "submitted_at": "2026-12-06T11:04:36Z",
+    "user": {
+      "avatar_url": "https://avatars.githubusercontent.com/in/347564?v=4",
+      "events_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/events{/privacy}",
+      "followers_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/apps/coderabbitai",
+      "id": 136622811,
+      "login": "coderabbitai[bot]",
+      "node_id": "BOT_kgDOCCSy2w",
+      "organizations_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/orgs",
+      "received_events_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/received_events",
+      "repos_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/subscriptions",
+      "type": "Bot",
+      "url": "https://api.github.com/users/coderabbitai%5Bbot%5D",
+      "user_view_type": "public"
+    }
+  }
+]

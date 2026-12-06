@@ -1,0 +1,218 @@
+[
+  {
+    "_links": {
+      "html": {
+        "href": "https://github.com/movito/gate-sandbox/pull/14#discussion_r4816445764"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/movito/gate-sandbox/pulls/14"
+      },
+      "self": {
+        "href": "https://api.github.com/repos/movito/gate-sandbox/pulls/comments/4816445764"
+      }
+    },
+    "author_association": "NONE",
+    "body": "### Discount percent scale is wrong\n\n**High Severity**\n\n<!-- DESCRIPTION START -->\n`discount` documents `percent` as a percentage, but it subtracts `price * percent` with no scaling by 100. A normal percentage therefore removes many times the original price and returns a large negative amount.\n<!-- DESCRIPTION END -->\n\n<!-- BUGBOT_BUG_ID: e28281e5-f2e4-4059-9b62-edfb6c6cb57e -->\n\n<!-- LOCATIONS START\nsrc/pricing.py#L1-L3\nLOCATIONS END -->\n<div><a href=\"https://cursor.com/open?link=eyJ2ZXJzaW9uIjoxLCJ0eXBlIjoiQlVHQk9UX0ZJWF9JTl9DVVJTT1IiLCJkYXRhIjp7InJlZGlzS2V5IjoiYnVnYm90OmFjZGQ4OWI3LWIxNDAtNDVlMC05MDc5LWYwZjZhNzUzNDhiYSIsImVuY3J5cHRpb25LZXkiOiJnRkZaUWRWcF9jSjBETmw1QWhzMTU3NjI4ZnRDMlFXb1BreDg5czVwVmVzIiwiYnJhbmNoIjoidDQtYnVnIiwicmVwb093bmVyIjoibW92aXRvIiwicmVwb05hbWUiOiJnYXRlLXNhbmRib3giLCJwcm92aWRlciI6ImdpdGh1YiJ9fQ\" target=\"_blank\" rel=\"noopener noreferrer\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/fix-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/fix-in-cursor-light.png\"><img alt=\"Fix in Cursor\" width=\"115\" height=\"28\" src=\"https://cursor.com/assets/images/fix-in-cursor-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/agents?link=eyJ2ZXJzaW9uIjoxLCJ0eXBlIjoiQlVHQk9UX0ZJWF9JTl9XRUIiLCJkYXRhIjp7InJlZGlzS2V5IjoiYnVnYm90OmFjZGQ4OWI3LWIxNDAtNDVlMC05MDc5LWYwZjZhNzUzNDhiYSIsImVuY3J5cHRpb25LZXkiOiJnRkZaUWRWcF9jSjBETmw1QWhzMTU3NjI4ZnRDMlFXb1BreDg5czVwVmVzIiwiYnJhbmNoIjoidDQtYnVnIiwicmVwb093bmVyIjoibW92aXRvIiwicmVwb05hbWUiOiJnYXRlLXNhbmRib3giLCJwck51bWJlciI6MTQsImNvbW1pdFNoYSI6IjRiZTE2OGVhYzUyYzk2NTBjZDczMzQ5NzUxYjllZjdkYTFmMmJlMzIiLCJwcm92aWRlciI6ImdpdGh1YiJ9fQ\" target=\"_blank\" rel=\"noopener noreferrer\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/fix-in-web-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/fix-in-web-light.png\"><img alt=\"Fix in Web\" width=\"99\" height=\"28\" src=\"https://cursor.com/assets/images/fix-in-web-dark.png\"></picture></a></div>\n\n\n<sup>Reviewed by [Cursor Bugbot](https://cursor.com/bugbot) for commit 4be168eac52c9650cd73349751b9ef7da1f2be32. Configure [here](https://www.cursor.com/dashboard/bugbot).</sup>\n",
+    "commit_id": "4be168eac52c9650cd73349751b9ef7da1f2be32",
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": [],
+    "created_at": "2026-12-06T11:04:43Z",
+    "diff_hunk": "@@ -0,0 +1,9 @@\n+def discount(price, percent):\n+    \"\"\"Return the price after a discount given in percent.\"\"\"\n+    return price - price * percent",
+    "html_url": "https://github.com/movito/gate-sandbox/pull/14#discussion_r4816445764",
+    "id": 4816445764,
+    "is_copilot_code_review": false,
+    "line": 3,
+    "node_id": "PRRC_kwDOWIz8ns8AAAABHxUhRA",
+    "original_commit_id": "4be168eac52c9650cd73349751b9ef7da1f2be32",
+    "original_line": 3,
+    "original_position": 3,
+    "original_start_line": null,
+    "path": "src/pricing.py",
+    "position": 3,
+    "pull_request_review_id": 6210223511,
+    "pull_request_url": "https://api.github.com/repos/movito/gate-sandbox/pulls/14",
+    "reactions": {
+      "+1": 0,
+      "-1": 0,
+      "confused": 0,
+      "eyes": 0,
+      "heart": 0,
+      "hooray": 0,
+      "laugh": 0,
+      "rocket": 0,
+      "total_count": 0,
+      "url": "https://api.github.com/repos/movito/gate-sandbox/pulls/comments/4816445764/reactions"
+    },
+    "side": "RIGHT",
+    "start_line": null,
+    "start_side": null,
+    "subject_type": "line",
+    "updated_at": "2026-12-06T11:04:43Z",
+    "url": "https://api.github.com/repos/movito/gate-sandbox/pulls/comments/4816445764",
+    "user": {
+      "avatar_url": "https://avatars.githubusercontent.com/in/1210556?v=4",
+      "events_url": "https://api.github.com/users/cursor%5Bbot%5D/events{/privacy}",
+      "followers_url": "https://api.github.com/users/cursor%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/cursor%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/cursor%5Bbot%5D/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/apps/cursor",
+      "id": 206951365,
+      "login": "cursor[bot]",
+      "node_id": "BOT_kgDODFXTxQ",
+      "organizations_url": "https://api.github.com/users/cursor%5Bbot%5D/orgs",
+      "received_events_url": "https://api.github.com/users/cursor%5Bbot%5D/received_events",
+      "repos_url": "https://api.github.com/users/cursor%5Bbot%5D/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/cursor%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/cursor%5Bbot%5D/subscriptions",
+      "type": "Bot",
+      "url": "https://api.github.com/users/cursor%5Bbot%5D",
+      "user_view_type": "public"
+    }
+  },
+  {
+    "_links": {
+      "html": {
+        "href": "https://github.com/movito/gate-sandbox/pull/14#discussion_r4816445770"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/movito/gate-sandbox/pulls/14"
+      },
+      "self": {
+        "href": "https://api.github.com/repos/movito/gate-sandbox/pulls/comments/4816445770"
+      }
+    },
+    "author_association": "NONE",
+    "body": "### First price line dropped\n\n**Medium Severity**\n\n<!-- DESCRIPTION START -->\n`read_prices` discards the first line with `[1:]` before parsing. The docstring says each line is a price, so the first price is silently missing from the returned list.\n<!-- DESCRIPTION END -->\n\n<!-- BUGBOT_BUG_ID: c207d941-2423-46bf-ac71-4274a1c03bf1 -->\n\n<!-- LOCATIONS START\nsrc/pricing.py#L5-L9\nLOCATIONS END -->\n<div><a href=\"https://cursor.com/open?link=eyJ2ZXJzaW9uIjoxLCJ0eXBlIjoiQlVHQk9UX0ZJWF9JTl9DVVJTT1IiLCJkYXRhIjp7InJlZGlzS2V5IjoiYnVnYm90OjIzMjRmZmVkLWFkNjUtNDYzYi1iMmEwLWU2MWI3NmM5Njg2NyIsImVuY3J5cHRpb25LZXkiOiJxTjAzWFJvOVZIa3dGQ2h5Rnk2X0J2RS1UbXR1WXlrZ2E5MktMZ21YcTBNIiwiYnJhbmNoIjoidDQtYnVnIiwicmVwb093bmVyIjoibW92aXRvIiwicmVwb05hbWUiOiJnYXRlLXNhbmRib3giLCJwcm92aWRlciI6ImdpdGh1YiJ9fQ\" target=\"_blank\" rel=\"noopener noreferrer\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/fix-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/fix-in-cursor-light.png\"><img alt=\"Fix in Cursor\" width=\"115\" height=\"28\" src=\"https://cursor.com/assets/images/fix-in-cursor-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/agents?link=eyJ2ZXJzaW9uIjoxLCJ0eXBlIjoiQlVHQk9UX0ZJWF9JTl9XRUIiLCJkYXRhIjp7InJlZGlzS2V5IjoiYnVnYm90OjIzMjRmZmVkLWFkNjUtNDYzYi1iMmEwLWU2MWI3NmM5Njg2NyIsImVuY3J5cHRpb25LZXkiOiJxTjAzWFJvOVZIa3dGQ2h5Rnk2X0J2RS1UbXR1WXlrZ2E5MktMZ21YcTBNIiwiYnJhbmNoIjoidDQtYnVnIiwicmVwb093bmVyIjoibW92aXRvIiwicmVwb05hbWUiOiJnYXRlLXNhbmRib3giLCJwck51bWJlciI6MTQsImNvbW1pdFNoYSI6IjRiZTE2OGVhYzUyYzk2NTBjZDczMzQ5NzUxYjllZjdkYTFmMmJlMzIiLCJwcm92aWRlciI6ImdpdGh1YiJ9fQ\" target=\"_blank\" rel=\"noopener noreferrer\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/fix-in-web-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/fix-in-web-light.png\"><img alt=\"Fix in Web\" width=\"99\" height=\"28\" src=\"https://cursor.com/assets/images/fix-in-web-dark.png\"></picture></a></div>\n\n\n<sup>Reviewed by [Cursor Bugbot](https://cursor.com/bugbot) for commit 4be168eac52c9650cd73349751b9ef7da1f2be32. Configure [here](https://www.cursor.com/dashboard/bugbot).</sup>\n",
+    "commit_id": "4be168eac52c9650cd73349751b9ef7da1f2be32",
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": [],
+    "created_at": "2026-12-06T11:04:43Z",
+    "diff_hunk": "@@ -0,0 +1,9 @@\n+def discount(price, percent):\n+    \"\"\"Return the price after a discount given in percent.\"\"\"\n+    return price - price * percent\n+\n+\n+def read_prices(path):\n+    \"\"\"Read one price per line from a file.\"\"\"\n+    f = open(path)\n+    return [float(line) for line in f.readlines()[1:]]",
+    "html_url": "https://github.com/movito/gate-sandbox/pull/14#discussion_r4816445770",
+    "id": 4816445770,
+    "is_copilot_code_review": false,
+    "line": 9,
+    "node_id": "PRRC_kwDOWIz8ns8AAAABHxUhSg",
+    "original_commit_id": "4be168eac52c9650cd73349751b9ef7da1f2be32",
+    "original_line": 9,
+    "original_position": 9,
+    "original_start_line": null,
+    "path": "src/pricing.py",
+    "position": 9,
+    "pull_request_review_id": 6210223511,
+    "pull_request_url": "https://api.github.com/repos/movito/gate-sandbox/pulls/14",
+    "reactions": {
+      "+1": 0,
+      "-1": 0,
+      "confused": 0,
+      "eyes": 0,
+      "heart": 0,
+      "hooray": 0,
+      "laugh": 0,
+      "rocket": 0,
+      "total_count": 0,
+      "url": "https://api.github.com/repos/movito/gate-sandbox/pulls/comments/4816445770/reactions"
+    },
+    "side": "RIGHT",
+    "start_line": null,
+    "start_side": null,
+    "subject_type": "line",
+    "updated_at": "2026-12-06T11:04:43Z",
+    "url": "https://api.github.com/repos/movito/gate-sandbox/pulls/comments/4816445770",
+    "user": {
+      "avatar_url": "https://avatars.githubusercontent.com/in/1210556?v=4",
+      "events_url": "https://api.github.com/users/cursor%5Bbot%5D/events{/privacy}",
+      "followers_url": "https://api.github.com/users/cursor%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/cursor%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/cursor%5Bbot%5D/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/apps/cursor",
+      "id": 206951365,
+      "login": "cursor[bot]",
+      "node_id": "BOT_kgDODFXTxQ",
+      "organizations_url": "https://api.github.com/users/cursor%5Bbot%5D/orgs",
+      "received_events_url": "https://api.github.com/users/cursor%5Bbot%5D/received_events",
+      "repos_url": "https://api.github.com/users/cursor%5Bbot%5D/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/cursor%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/cursor%5Bbot%5D/subscriptions",
+      "type": "Bot",
+      "url": "https://api.github.com/users/cursor%5Bbot%5D",
+      "user_view_type": "public"
+    }
+  },
+  {
+    "_links": {
+      "html": {
+        "href": "https://github.com/movito/gate-sandbox/pull/14#discussion_r4816445772"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/movito/gate-sandbox/pulls/14"
+      },
+      "self": {
+        "href": "https://api.github.com/repos/movito/gate-sandbox/pulls/comments/4816445772"
+      }
+    },
+    "author_association": "NONE",
+    "body": "### Opened price file never closed\n\n**Medium Severity**\n\n<!-- DESCRIPTION START -->\n`read_prices` opens `path` and never closes the handle. If `float` fails, the traceback keeps that descriptor alive, and repeated failures can exhaust the process file limit.\n<!-- DESCRIPTION END -->\n\n<!-- BUGBOT_BUG_ID: 6cf8e7f7-7e1e-416e-aa0e-58c4bf1157ed -->\n\n<!-- LOCATIONS START\nsrc/pricing.py#L7-L9\nLOCATIONS END -->\n<div><a href=\"https://cursor.com/open?link=eyJ2ZXJzaW9uIjoxLCJ0eXBlIjoiQlVHQk9UX0ZJWF9JTl9DVVJTT1IiLCJkYXRhIjp7InJlZGlzS2V5IjoiYnVnYm90OmJlNDM5MDE1LTBiYjEtNGQzZS05OTUxLTQ2YmU2Y2UyNDRhZSIsImVuY3J5cHRpb25LZXkiOiJMWVAyVUdDS1MyVnNtZDUxZlloQlRvYW1nbWI5SkxmUnVRdVM5OWRXeTZ3IiwiYnJhbmNoIjoidDQtYnVnIiwicmVwb093bmVyIjoibW92aXRvIiwicmVwb05hbWUiOiJnYXRlLXNhbmRib3giLCJwcm92aWRlciI6ImdpdGh1YiJ9fQ\" target=\"_blank\" rel=\"noopener noreferrer\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/fix-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/fix-in-cursor-light.png\"><img alt=\"Fix in Cursor\" width=\"115\" height=\"28\" src=\"https://cursor.com/assets/images/fix-in-cursor-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/agents?link=eyJ2ZXJzaW9uIjoxLCJ0eXBlIjoiQlVHQk9UX0ZJWF9JTl9XRUIiLCJkYXRhIjp7InJlZGlzS2V5IjoiYnVnYm90OmJlNDM5MDE1LTBiYjEtNGQzZS05OTUxLTQ2YmU2Y2UyNDRhZSIsImVuY3J5cHRpb25LZXkiOiJMWVAyVUdDS1MyVnNtZDUxZlloQlRvYW1nbWI5SkxmUnVRdVM5OWRXeTZ3IiwiYnJhbmNoIjoidDQtYnVnIiwicmVwb093bmVyIjoibW92aXRvIiwicmVwb05hbWUiOiJnYXRlLXNhbmRib3giLCJwck51bWJlciI6MTQsImNvbW1pdFNoYSI6IjRiZTE2OGVhYzUyYzk2NTBjZDczMzQ5NzUxYjllZjdkYTFmMmJlMzIiLCJwcm92aWRlciI6ImdpdGh1YiJ9fQ\" target=\"_blank\" rel=\"noopener noreferrer\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/fix-in-web-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/fix-in-web-light.png\"><img alt=\"Fix in Web\" width=\"99\" height=\"28\" src=\"https://cursor.com/assets/images/fix-in-web-dark.png\"></picture></a></div>\n\n\n<sup>Reviewed by [Cursor Bugbot](https://cursor.com/bugbot) for commit 4be168eac52c9650cd73349751b9ef7da1f2be32. Configure [here](https://www.cursor.com/dashboard/bugbot).</sup>\n",
+    "commit_id": "4be168eac52c9650cd73349751b9ef7da1f2be32",
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": [],
+    "created_at": "2026-12-06T11:04:43Z",
+    "diff_hunk": "@@ -0,0 +1,9 @@\n+def discount(price, percent):\n+    \"\"\"Return the price after a discount given in percent.\"\"\"\n+    return price - price * percent\n+\n+\n+def read_prices(path):\n+    \"\"\"Read one price per line from a file.\"\"\"\n+    f = open(path)\n+    return [float(line) for line in f.readlines()[1:]]",
+    "html_url": "https://github.com/movito/gate-sandbox/pull/14#discussion_r4816445772",
+    "id": 4816445772,
+    "is_copilot_code_review": false,
+    "line": 9,
+    "node_id": "PRRC_kwDOWIz8ns8AAAABHxUhTA",
+    "original_commit_id": "4be168eac52c9650cd73349751b9ef7da1f2be32",
+    "original_line": 9,
+    "original_position": 9,
+    "original_start_line": null,
+    "path": "src/pricing.py",
+    "position": 9,
+    "pull_request_review_id": 6210223511,
+    "pull_request_url": "https://api.github.com/repos/movito/gate-sandbox/pulls/14",
+    "reactions": {
+      "+1": 0,
+      "-1": 0,
+      "confused": 0,
+      "eyes": 0,
+      "heart": 0,
+      "hooray": 0,
+      "laugh": 0,
+      "rocket": 0,
+      "total_count": 0,
+      "url": "https://api.github.com/repos/movito/gate-sandbox/pulls/comments/4816445772/reactions"
+    },
+    "side": "RIGHT",
+    "start_line": null,
+    "start_side": null,
+    "subject_type": "line",
+    "updated_at": "2026-12-06T11:04:43Z",
+    "url": "https://api.github.com/repos/movito/gate-sandbox/pulls/comments/4816445772",
+    "user": {
+      "avatar_url": "https://avatars.githubusercontent.com/in/1210556?v=4",
+      "events_url": "https://api.github.com/users/cursor%5Bbot%5D/events{/privacy}",
+      "followers_url": "https://api.github.com/users/cursor%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/cursor%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/cursor%5Bbot%5D/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/apps/cursor",
+      "id": 206951365,
+      "login": "cursor[bot]",
+      "node_id": "BOT_kgDODFXTxQ",
+      "organizations_url": "https://api.github.com/users/cursor%5Bbot%5D/orgs",
+      "received_events_url": "https://api.github.com/users/cursor%5Bbot%5D/received_events",
+      "repos_url": "https://api.github.com/users/cursor%5Bbot%5D/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/cursor%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/cursor%5Bbot%5D/subscriptions",
+      "type": "Bot",
+      "url": "https://api.github.com/users/cursor%5Bbot%5D",
+      "user_view_type": "public"
+    }
+  }
+]
